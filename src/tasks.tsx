@@ -51,9 +51,10 @@ export function Tasks({db,mini}:{db:SupabaseClient;mini?:boolean}){
    {due.map(t=><div className="line" key={t.id}><label><input type="checkbox" checked={false} onChange={()=>change(t,{status:"done"})}/><span>{t.title}</span><small>{t.due_date===today?"Today":t.due_date&&t.due_date<today?"Overdue":t.due_date?.slice(5).split("-").reverse().join("/")}</small></label><button className="del" aria-label={"Delete "+t.title} onClick={()=>remove(t)}>×</button></div>)}
   </>}
  return <>
-  {form}
+  <div className="head tasks-heading"><b>Tasks</b><button aria-label={open?"Close task form":"Add task"} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?"×":"+"}</button></div>
+  {open&&form}
   <p role="status">{msg}</p>
-  <div className="row">{VIEWS.map(v=><button key={v} className={view===v?"on":""} onClick={()=>setView(v)}>{v}</button>)}<input placeholder="Search" value={q} onChange={e=>setQ(e.target.value)}/></div>
+  <div className="row task-filters">{VIEWS.map(v=><button key={v} className={view===v?"on":""} onClick={()=>setView(v)}>{v}</button>)}<input placeholder="Search tasks" aria-label="Search tasks" value={q} onChange={e=>setQ(e.target.value)}/></div>
   <p>{list?`${list.filter(t=>t.status==="done").length} of ${list.length} completed`:"Loading…"}</p>
   {list&&!shown.length&&<p>No tasks here.</p>}
   {shown.map(t=><article className="card task" key={t.id}>
