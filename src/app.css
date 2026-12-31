@@ -1187,3 +1187,47 @@ main > .view:has(.dash) {
 :root[data-theme="dark"] .cal em {
   color: #ff9995 !important;
 }
+
+
+/* Compact mobile Tasks page */
+.tasks-heading { margin-bottom: 12px; }
+.tasks-heading b { font-size: 20px; }
+.tasks-heading button {
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 26px;
+  line-height: 1;
+  background: var(--accent);
+  color: var(--on);
+  border-color: var(--accent);
+}
+.task-filters { flex-wrap: wrap; }
+@media (max-width: 899px) {
+  main { padding-bottom: 130px; }
+  .task-filters {
+    display: flex !important;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 2px 1px 7px;
+    scrollbar-width: none;
+  }
+  .task-filters::-webkit-scrollbar { display: none; }
+  .task-filters button {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 8px 13px;
+    white-space: nowrap;
+  }
+  .task-filters input {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+  }
+  .tasks-heading { margin-bottom: 10px; }
+}
